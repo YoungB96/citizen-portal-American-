@@ -1,0 +1,143 @@
+index.html <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>US Citizen Data Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="glass-card">
+    <div class="flag">🇺🇸</div>
+    <h1>United States Citizen Data Portal</h1>
+    <p class="subtitle">social security</p>
+
+    <input type="text" id="demoID" maxlength="9" placeholder="Enter 9-digit Demo ID">
+    <button onclick="login()">Access Secure Portal</button>
+
+    <div id="error"></div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+dashboard.html <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="header">
+🇺🇸 Secure Citizen Dashboard
+</div>
+
+<div class="profile-card">
+    <h2>Personal Information</h2>
+
+    <p><strong>Full Name:</strong> Berlicko Docteur</p>
+    <p><strong>Nationality:</strong> Americain</p>
+    <p><strong>Status:</strong> Permanent Resident</p>
+    <p><strong>Date of Birth:</strong> January 28, 2000</p>
+    <p><strong>Profession:</strong> IT Technician & Security Agent</p>
+
+</div>
+
+</body>
+</html>
+style.css body{
+margin:0;
+font-family: 'Segoe UI', sans-serif;
+background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+}
+
+.glass-card{
+background: rgba(255,255,255,0.1);
+padding:40px;
+border-radius:20px;
+backdrop-filter: blur(15px);
+box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+text-align:center;
+width:350px;
+animation: fadeIn 1.2s ease-in-out;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:15px 0;
+border-radius:8px;
+border:none;
+font-size:16px;
+text-align:center;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#1e90ff;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#00bfff;
+}
+
+.header{
+position:absolute;
+top:0;
+width:100%;
+padding:20px;
+text-align:center;
+background:#0a3d62;
+}
+
+.profile-card{
+background:white;
+color:black;
+padding:30px;
+border-radius:15px;
+width:400px;
+margin:auto;
+margin-top:120px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(-20px);}
+to{opacity:1; transform:translateY(0);}
+}
+script.js function login(){
+let id = document.getElementById("demoID").value;
+let error = document.getElementById("error");
+
+if(!/^\d{9}$/.test(id)){
+error.innerHTML = "ID must contain exactly 9 digits.";
+error.style.color="red";
+return;
+}
+
+if(id === "021933855"){
+window.location.href="dashboard.html";
+}else{
+error.innerHTML = "Access Denied.";
+error.style.color="red";
+}
+}
